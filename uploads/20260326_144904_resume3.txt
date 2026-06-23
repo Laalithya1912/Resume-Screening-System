@@ -1,0 +1,22 @@
+Name: Ankit Verma
+Email: ankit.verma@gmail.com
+Phone: 9876543210
+
+Summary:
+Experienced Data Scientist with strong background in machine learning, data analysis, and predictive modeling.
+
+Skills:
+Python, Pandas, NumPy, Scikit-learn, TensorFlow, Deep Learning, NLP, SQL, Power BI, Data Visualization
+
+Experience:
+- Built predictive models for customer churn and fraud detection
+- Worked on NLP-based resume classifier
+- Developed dashboards for business analytics
+
+Projects:
+- Fraud Detection System using ML
+- Resume Classification using NLP
+- Stock Price Prediction using LSTM
+
+Education:
+M.Tech in Data Science

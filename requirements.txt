@@ -1,0 +1,19 @@
+# AI-Based Resume Screening & Ranking System
+# Required Python Packages
+
+# Web Framework
+Flask>=2.3.0
+Werkzeug>=2.3.0
+
+# Database
+Flask-SQLAlchemy>=3.0.0
+
+# Machine Learning
+scikit-learn>=1.4.0
+numpy>=1.24.0
+
+# PDF Processing (Optional - for PDF resume support)
+PyPDF2>=3.0.0
+
+# Utilities
+python-dotenv>=1.0.0

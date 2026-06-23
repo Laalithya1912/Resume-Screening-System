@@ -1,0 +1,25 @@
+John Doe
+Email: john.doe@gmail.com
+Phone: 9876543210
+
+Objective:
+Aspiring Data Scientist with strong background in Machine Learning and Data Analysis.
+
+Skills:
+- Python, R, SQL
+- Machine Learning, Deep Learning
+- Pandas, NumPy, Scikit-learn
+- Data Visualization (Matplotlib, Seaborn)
+
+Experience:
+Data Science Intern - ABC Tech
+- Built predictive models using regression and classification
+- Worked on data cleaning and feature engineering
+
+Projects:
+- Resume Screening System using NLP
+- Sales Prediction using Machine Learning
+
+Education:
+B.Tech in Computer Science
+XYZ University

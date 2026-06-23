@@ -1,0 +1,17 @@
+Name: Arjun Kumar
+Email: arjun@gmail.com
+
+Skills:
+Python, Machine Learning, Deep Learning, TensorFlow, PyTorch, NLP, Computer Vision
+
+Experience:
+- Developed deep learning models for image classification
+- Worked on NLP chatbot project
+- Experience with model deployment
+
+Projects:
+- Face recognition system
+- Chatbot using NLP
+
+Education:
+B.Tech in AI

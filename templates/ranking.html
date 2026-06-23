@@ -1,0 +1,458 @@
+{% extends "base.html" %}
+
+{% block title %}Resume Ranking - AI Resume Screening System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .ranking-header {
+        text-align: center;
+        padding: 2rem 0;
+        animation: fadeInDown 0.8s ease-out;
+    }
+
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .ranking-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .ranking-subtitle {
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .ranking-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .role-selector {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        animation: slideUp 0.6s ease-out;
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .selector-label {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 0.8rem;
+        display: block;
+    }
+
+    .role-select {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        font-size: 1rem;
+        background: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23667eea' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 20px;
+    }
+
+    .role-select:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    }
+
+    .rankings-section {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #f3f4f6;
+    }
+
+    .section-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #333;
+    }
+
+    .section-title span {
+        color: #667eea;
+    }
+
+    .candidate-count {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #666;
+    }
+
+    .empty-icon {
+        width: 100px;
+        height: 100px;
+        background: #f3f4f6;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+    }
+
+    .empty-icon svg {
+        width: 50px;
+        height: 50px;
+        fill: #9ca3af;
+    }
+
+    .rankings-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .ranking-item {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 1.5rem;
+        background: #f9fafb;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        animation: slideIn 0.5s ease-out;
+        animation-fill-mode: both;
+    }
+
+    .ranking-item:nth-child(1) { animation-delay: 0.1s; }
+    .ranking-item:nth-child(2) { animation-delay: 0.15s; }
+    .ranking-item:nth-child(3) { animation-delay: 0.2s; }
+    .ranking-item:nth-child(4) { animation-delay: 0.25s; }
+    .ranking-item:nth-child(5) { animation-delay: 0.3s; }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .ranking-item:hover {
+        border-color: #667eea;
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.1);
+        transform: translateX(5px);
+    }
+
+    .ranking-item.top-3 {
+        background: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%);
+        border-color: #fbbf24;
+    }
+
+    .rank-number {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .rank-1 {
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        color: white;
+        box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);
+    }
+
+    .rank-2 {
+        background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+        color: white;
+        box-shadow: 0 4px 15px rgba(156, 163, 175, 0.4);
+    }
+
+    .rank-3 {
+        background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+        color: white;
+        box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4);
+    }
+
+    .rank-other {
+        background: #e5e7eb;
+        color: #6b7280;
+    }
+
+    .candidate-info {
+        flex: 1;
+    }
+
+    .candidate-name {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 0.3rem;
+    }
+
+    .candidate-filename {
+        font-size: 0.85rem;
+        color: #888;
+    }
+
+    .candidate-skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.5rem;
+    }
+
+    .skill-badge {
+        background: #e0e7ff;
+        color: #4338ca;
+        padding: 0.2rem 0.6rem;
+        border-radius: 12px;
+        font-size: 0.75rem;
+    }
+
+    .candidate-score {
+        text-align: right;
+    }
+
+    .score-value {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #667eea;
+    }
+
+    .score-label {
+        font-size: 0.8rem;
+        color: #888;
+    }
+
+    .score-bar {
+        width: 100px;
+        height: 6px;
+        background: #e5e7eb;
+        border-radius: 3px;
+        margin-top: 0.5rem;
+        overflow: hidden;
+    }
+
+    .score-fill {
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 3px;
+        transition: width 1s ease-out;
+    }
+
+    .top-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        color: white;
+        padding: 0.2rem 0.6rem;
+        border-radius: 10px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-left: 0.5rem;
+        text-transform: uppercase;
+    }
+
+    .action-bar {
+        margin-top: 2rem;
+        text-align: center;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1rem 2rem;
+        border-radius: 30px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="ranking-header">
+        <h1 class="ranking-title">Resume Ranking</h1>
+        <p class="ranking-subtitle">View candidates ranked by suitability for each job role</p>
+    </div>
+
+    <div class="ranking-container">
+        <!-- Role Selector -->
+        <div class="role-selector">
+            <label class="selector-label">Select Job Role</label>
+            <select class="role-select" id="roleSelect" onchange="changeRole(this.value)">
+                {% for role in roles %}
+                <option value="{{ role }}" {% if role == selected_role %}selected{% endif %}>
+                    {{ role }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Rankings Section -->
+        <div class="rankings-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    Rankings for <span>{{ selected_role }}</span>
+                </h2>
+                <span class="candidate-count">{{ rankings|length }} Candidates</span>
+            </div>
+
+            {% if not rankings %}
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                    </svg>
+                </div>
+                <h3>No Candidates Found</h3>
+                <p>Upload resumes to see rankings for this role</p>
+            </div>
+            {% else %}
+            <div class="rankings-list">
+                {% for candidate in rankings %}
+                <div class="ranking-item {% if candidate.rank <= 3 %}top-3{% endif %}">
+                    <div class="rank-number rank-{{ candidate.rank if candidate.rank <= 3 else 'other' }}">
+                        {% if candidate.rank == 1 %}
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                            <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5M19 19A1 1 0 0 1 18 20H6A1 1 0 0 1 5 19V18H19V19Z"/>
+                        </svg>
+                        {% else %}
+                        {{ candidate.rank }}
+                        {% endif %}
+                    </div>
+
+                    <div class="candidate-info">
+                        <div class="candidate-name">
+                            {{ candidate.candidate }}
+                            {% if candidate.rank == 1 %}
+                            <span class="top-badge">Top Pick</span>
+                            {% endif %}
+                        </div>
+                        <div class="candidate-filename">{{ candidate.filename }}</div>
+                        {% if candidate.skills_detected %}
+                        <div class="candidate-skills">
+                            {% for skill in candidate.skills_detected[:4] %}
+                            <span class="skill-badge">{{ skill }}</span>
+                            {% endfor %}
+                            {% if candidate.skills_detected|length > 4 %}
+                            <span class="skill-badge">+{{ candidate.skills_detected|length - 4 }}</span>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="candidate-score">
+                        <div class="score-value">{{ candidate.score|round(1) }}%</div>
+                        <div class="score-label">Match Score</div>
+                        <div class="score-bar">
+                            <div class="score-fill" data-width="{{ candidate.score }}"></div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Action Button -->
+        <div class="action-bar">
+            <a href="{{ url_for('screening') }}" class="btn btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                Upload New Resume
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function changeRole(role) {
+        var baseUrl = window.location.pathname;
+        window.location.href = baseUrl + '?role=' + encodeURIComponent(role);
+    }
+
+    // Animate score bars on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        var scoreFills = document.querySelectorAll('.score-fill');
+        scoreFills.forEach(function(fill) {
+            var width = fill.getAttribute('data-width') + '%';
+            fill.style.width = '0%';
+            setTimeout(function() {
+                fill.style.width = width;
+            }, 100);
+        });
+    });
+</script>
+{% endblock %}
